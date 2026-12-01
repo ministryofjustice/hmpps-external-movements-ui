@@ -64,14 +64,14 @@ test.describe('/search-prisoner/tap-documents', () => {
     await testPage.searchField().fill('test')
     await testPage.clickButton('Search')
 
-    await testPage.verifyTableRow(1, ['Name One', 'A1234EA', 'Loc-1'])
-    await expect(testPage.link('Create a document for Name One')).toHaveAttribute(
+    await testPage.verifyTableRow(1, ['One, Name', 'A1234EA', 'Loc-1'])
+    await expect(testPage.link('Create a document for One, Name')).toHaveAttribute(
       'href',
       /\/tap-documents\/start\/A1234EA/,
     )
 
-    await testPage.verifyTableRow(2, ['Another Two', 'A2345EA', 'Loc-2'])
-    await expect(testPage.link('Create a document for Another Two')).toHaveAttribute(
+    await testPage.verifyTableRow(2, ['Two, Another', 'A2345EA', 'Loc-2'])
+    await expect(testPage.link('Create a document for Two, Another')).toHaveAttribute(
       'href',
       /\/tap-documents\/start\/A2345EA/,
     )
