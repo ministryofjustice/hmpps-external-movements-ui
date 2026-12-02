@@ -62,7 +62,14 @@ export default function createApp(services: Services): express.Application {
     },
   )
   app.use(
-    authorisationMiddleware([AuthorisedRoles.EXTERNAL_MOVEMENTS_TAP_RO, AuthorisedRoles.EXTERNAL_MOVEMENTS_TAP_RW]),
+    authorisationMiddleware([
+      AuthorisedRoles.EXTERNAL_MOVEMENTS_TAP_RO,
+      AuthorisedRoles.EXTERNAL_MOVEMENTS_TAP_RW,
+      AuthorisedRoles.TRANSFER_SCHEDULER_RO,
+      AuthorisedRoles.TRANSFER_SCHEDULER_RW,
+      AuthorisedRoles.RELEASE_SCHEDULER_RO,
+      AuthorisedRoles.RELEASE_SCHEDULER_RW,
+    ]),
   )
   app.use(setUpCsrf())
   app.use(setUpCurrentUser())
