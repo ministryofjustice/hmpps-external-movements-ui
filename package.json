@@ -150,7 +150,7 @@
     "jest-html-reporter": "^4.4.3",
     "jest-junit": "^17.0.0",
     "jsonwebtoken": "^9.0.3",
-    "lint-staged": "^17.6.2",
+    "lint-staged": "^17.6.3",
     "playwright-ctrf-json-reporter": "^0.3.0",
     "prettier": "^3.10.1",
     "prettier-plugin-jinja-template": "^2.2.0",
