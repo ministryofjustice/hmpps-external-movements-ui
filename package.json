@@ -145,13 +145,13 @@
     "esbuild-plugin-copy": "^2.1.1",
     "esbuild-plugin-manifest": "^1.0.5",
     "esbuild-sass-plugin": "^3.7.0",
-    "glob": "^14.0.7",
+    "glob": "^14.0.8",
     "jest": "^30.5.2",
     "jest-html-reporter": "^4.4.3",
     "jest-junit": "^17.0.0",
     "jsonwebtoken": "^9.0.3",
-    "lint-staged": "^17.6.3",
-    "playwright-ctrf-json-reporter": "^0.3.0",
+    "lint-staged": "^17.7.0",
+    "playwright-ctrf-json-reporter": "^0.4.0",
     "prettier": "^3.10.2",
     "prettier-plugin-jinja-template": "^2.2.0",
     "sass-embedded": "^1.108.2",
@@ -162,7 +162,7 @@
   "overrides": {
     "@opentelemetry/core": "3.1.2",
     "glob@10 || 13": "^14.0.7",
-    "js-yaml": "3.15.2",
+    "js-yaml": "3.15.3",
     "minimatch@10 || 11": "^11.0.10"
   },
   "allowScripts": {
