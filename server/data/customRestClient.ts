@@ -3,6 +3,7 @@ import Logger from 'bunyan'
 import { Response as SuperAgentResponse } from 'superagent'
 import { AgentConfig, asSystem, RestClient } from '@ministryofjustice/hmpps-rest-client'
 import { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients'
+import { Request } from '@ministryofjustice/hmpps-rest-client/dist/main/types/Request'
 
 interface ApiConfig {
   url: string
@@ -38,13 +39,22 @@ export default class CustomRestClient extends RestClient {
     logger: Logger | Console,
     authenticationClient?: AuthenticationClient | undefined,
     private readonly audited: boolean = false,
-    private readonly retryHandler:
-      ((retry?: boolean) => (err: Error, res: SuperAgentResponse) => boolean | undefined) | undefined = undefined,
+    private readonly retryHandler: (retry: boolean) => (err: Error, res: SuperAgentResponse) => boolean | undefined = (
+        retry: boolean = true,
+      ) =>
+      (err: Error, res: SuperAgentResponse) => {
+        if (!retry) return false
+        if (err) return true
+        if (res?.statusCode) {
+          return res.statusCode >= 500
+        }
+        return undefined
+      },
   ) {
     super(name, config, logger, authenticationClient)
   }
 
-  handleApiRequest(apiRequest: ApiRequest, res: Response) {
+  handleApiRequest<Resp, ErrorData>(apiRequest: Request<Resp, ErrorData>, res: Response) {
     const headers: { [key: string]: string } = { ...(apiRequest.headers ?? {}) }
     if (res?.locals?.user?.activeCaseLoad?.caseLoadId) {
       headers['CaseloadId'] = res.locals.user.activeCaseLoad.caseLoadId
@@ -53,8 +63,8 @@ export default class CustomRestClient extends RestClient {
     return {
       ...apiRequest,
       headers,
-      ...(this.retryHandler ? { retryHandler: this.retryHandler } : {}),
-    }
+      retryHandler: this.retryHandler,
+    } as Request<SuperAgentResponse, ErrorData>
   }
 
   sendAuditEvent(apiUrl: string, res: Response, isAttempt: boolean) {
