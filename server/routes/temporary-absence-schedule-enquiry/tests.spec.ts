@@ -78,7 +78,7 @@ test.describe(`/temporary-absence-schedule-enquiry`, () => {
     // verify audit event
     await verifyAuditEvents([
       {
-        what: 'PAGE_VIEW',
+        what: 'PAGE_VIEW__TEMPORARY_ABSENCE_SCHEDULE_ENQUIRY',
         subjectType: 'PRISONER_ID',
         subjectId: testPrisonerDetails.prisonerNumber,
         details:

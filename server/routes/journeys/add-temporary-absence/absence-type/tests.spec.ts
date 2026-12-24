@@ -50,7 +50,7 @@ test.describe('/add-temporary-absence/absence-type', () => {
     // verify audit events
     await verifyAuditEvents([
       {
-        what: 'PAGE_VIEW',
+        what: 'PAGE_VIEW__ADD_TEMPORARY_ABSENCE',
         subjectType: 'PRISONER_ID',
         subjectId: prisonNumber,
         details: `{"pageUrl":"/${journeyId}/add-temporary-absence/absence-type","pageName":"ADD_TEMPORARY_ABSENCE","activeCaseLoadId":"LEI"}`,
@@ -60,7 +60,7 @@ test.describe('/add-temporary-absence/absence-type', () => {
         when: expect.any(String),
       },
       {
-        what: 'PAGE_VIEW_ACCESS_ATTEMPT',
+        what: 'PAGE_VIEW_ACCESS_ATTEMPT__ADD_TEMPORARY_ABSENCE',
         subjectType: 'PRISONER_ID',
         subjectId: prisonNumber,
         details: `{"pageUrl":"/${journeyId}/add-temporary-absence/absence-type","pageName":"ADD_TEMPORARY_ABSENCE","activeCaseLoadId":"LEI"}`,

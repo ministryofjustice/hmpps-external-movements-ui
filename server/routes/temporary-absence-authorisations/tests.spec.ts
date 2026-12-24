@@ -137,7 +137,7 @@ test.describe('/temporary-absence-authorisations', () => {
     // verify audit event
     await verifyAuditEvents([
       {
-        what: 'PAGE_VIEW',
+        what: 'PAGE_VIEW__SEARCH_TEMPORARY_ABSENCE_AUTHORISATIONS',
         subjectType: 'SEARCH_TERM',
         subjectId: 'test',
         details:
